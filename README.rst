@@ -6,9 +6,9 @@ Infoweight
     :target: https://infoweight.readthedocs.io/en/latest/index.html
     :alt: Documentation Status
 
-.. |build| image:: https://github.com/ryandewolfe33/infoweight/actions/workflows/ci.yaml/badge.svg
-    :target: https://github.com/ryandewolfe33/infoweight/actions/workflows/ci.yaml
-    :alt: Build Status
+.. |tests| image:: https://github.com/ryandewolfe33/infoweight/actions/workflows/test.yaml/badge.svg
+    :target: https://github.com/ryandewolfe33/infoweight/actions/workflows/test.yaml
+    :alt: Tests
 
 .. |pypi| image:: https://img.shields.io/pypi/v/infoweight
     :target: https://pypi.org/project/infoweight/
@@ -18,7 +18,7 @@ Infoweight
     :target: https://github.com/ryandewolfe33/infoweight/blob/main/LICENSE
     :alt: License
 
-|docs| |build| |pypi| |license|
+|docs| |tests| |pypi| |license|
 
 
 This package provides the `InformationWeightTransformer`, an information theoretic generalization

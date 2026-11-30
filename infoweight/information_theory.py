@@ -2,14 +2,10 @@ import numba
 import numpy as np
 from numpy.typing import NDArray
 
-PRIOR_STRENGTH = np.float32(2**-14)  # ~ 1e-4
-PRIOR_INFO = np.float32(-14)  # np.log2(PRIOR_STRENGTH)
-REL_TOL = np.float64(1e-5)  # Relative tolerance used to compare distribution equality
-
 
 @numba.njit(nogil=True, inline="always")
-def isclose(a: float, b: float) -> bool:
-    return abs(a - b) <= REL_TOL * max(abs(a), abs(b))
+def isclose(a: float, b: float, rel_tol: float) -> bool:
+    return abs(a - b) <= rel_tol * max(abs(a), abs(b))
 
 
 @numba.njit(
@@ -46,25 +42,36 @@ def kl_divergence(
     -------
     The KL divergence between the marginal and sparse column distributions.
     """
-    marginal = marginal.astype(dtype)  # Cast to type we work in
-    # Zero kl_divergence if all observed values are 0
-    sum = np.sum(col_data)
-    if sum == 0:
-        return dtype(0)
-
     # Initialize result to 0 with right type of float
     result = dtype(0)
+
+    # Initialize constants with right type of float
+    prior_strength = dtype(2**-14)  # ~ 1e-4
+    one_minus_prior = dtype(1) - prior_strength
+    prior_info = dtype(-14)  # np.log2(prior_strength)
+    rel_tol = dtype(1e-5)  # Relative tolerance used to compare distribution equality
+
+    n_indices = len(col_indices)
+
+    col_sum = dtype(0)
+    for i in range(n_indices):
+        col_sum += dtype(col_data[i])
+
+    # Zero kl_divergence if all observed values are 0
+    if col_sum == 0:
+        return result
+
     posterior_equal_prior = True
+    one_over_sum = dtype(1) / col_sum
     # Update result for each non-zero count
-    for idx, count in zip(col_indices, col_data):
-        prob = dtype(count / sum)
-        if not isclose(prob, marginal[idx]):
-            posterior_equal_prior = False
-        result -= PRIOR_STRENGTH * marginal[idx] * PRIOR_INFO
-        posterior_prob = (dtype(1) - PRIOR_STRENGTH) * prob + PRIOR_STRENGTH * marginal[
-            idx
-        ]
-        result += posterior_prob * np.log2(posterior_prob / marginal[idx])
+    for i in range(n_indices):
+        prob = dtype(col_data[i]) * one_over_sum
+        m = dtype(marginal[col_indices[i]])  # Get marginal at this index
+        # If any isclose(prob, m) is false posterior_equal_prior is set to false
+        posterior_equal_prior = posterior_equal_prior and isclose(prob, m, rel_tol)
+        result -= prior_strength * m * prior_info
+        posterior_prob = one_minus_prior * prob + prior_strength * m
+        result += posterior_prob * np.log2(posterior_prob / m)
 
     # Special case if the posterior is equal to the prior
     # Could compute as usual but precision causes issues
@@ -72,7 +79,7 @@ def kl_divergence(
         return dtype(0)
 
     # Add initial result as if every index were 0 count
-    result += PRIOR_STRENGTH * PRIOR_INFO
+    result += prior_strength * prior_info
 
     return result
 

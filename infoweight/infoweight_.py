@@ -62,10 +62,10 @@ def column_weights(
         col_indices = indices[indptr[col] : indptr[col + 1]]
         col_data = data[indptr[col] : indptr[col + 1]]
         group = column_groups[col]
-        weight = kl_divergence(col_indices, col_data, marginals[group], dtype)
+        marginal = marginals[group]
+        weights[col] = kl_divergence(col_indices, col_data, marginal, dtype)
         if normalize:
-            weight /= marginal_entropies[group]
-        weights[col] = weight
+            weights[col] /= marginal_entropies[group]
     return weights
 
 

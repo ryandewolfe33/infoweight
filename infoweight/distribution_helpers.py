@@ -21,13 +21,21 @@ def compute_marginal(
     indptr, indices, and data arrays are from csc format.
     """
     n_groups = np.max(column_groups) + 1
-    marginal = np.zeros((n_groups, n_rows), dtype=data.dtype)
+    marginal = np.zeros((n_groups, n_rows), dtype=dtype)
+    total = np.zeros(n_groups, dtype=dtype)
+
     for col in range(indptr.shape[0] - 1):
         group = column_groups[col]
         for i in range(indptr[col], indptr[col + 1]):
             row = indices[i]
             marginal[group, row] += data[i]
-    return (marginal / np.sum(marginal, axis=1).reshape(-1, 1)).astype(dtype)
+            total[group] += data[i]
+
+    for group in range(n_groups):
+        for row in range(n_rows):
+            marginal[group, row] /= total[group]
+
+    return marginal
 
 
 def row_group_by(

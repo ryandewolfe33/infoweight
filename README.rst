@@ -1,77 +1,74 @@
-===========
-Infoweight
-===========
+############
+ Infoweight
+############
 
 .. |docs| image:: https://readthedocs.org/projects/infoweight/badge/?version=latest
-    :target: https://infoweight.readthedocs.io/en/latest/index.html
-    :alt: Documentation Status
+   :alt: Documentation Status
+   :target: https://infoweight.readthedocs.io/en/latest/index.html
 
 .. |tests| image:: https://github.com/ryandewolfe33/infoweight/actions/workflows/test.yaml/badge.svg
-    :target: https://github.com/ryandewolfe33/infoweight/actions/workflows/test.yaml
-    :alt: Tests
+   :alt: Tests
+   :target: https://github.com/ryandewolfe33/infoweight/actions/workflows/test.yaml
 
 .. |pypi| image:: https://img.shields.io/pypi/v/infoweight
-    :target: https://pypi.org/project/infoweight/
-    :alt: PyPi version
+   :alt: PyPi version
+   :target: https://pypi.org/project/infoweight/
 
 .. |license| image:: https://img.shields.io/github/license/ryandewolfe33/infoweight
-    :target: https://github.com/ryandewolfe33/infoweight/blob/main/LICENSE
-    :alt: License
+   :alt: License
+   :target: https://github.com/ryandewolfe33/infoweight/blob/main/LICENSE
 
 |docs| |tests| |pypi| |license|
 
-
-This package provides the `InformationWeightTransformer`, an information theoretic generalization
-of the `TFIDFTransformer`.
-
+This package provides the `InformationWeightTransformer`, an information
+theoretic generalization of the `TFIDFTransformer`.
 
 The `InformationWeightTransformer` was originally part of the
-`vectorizers <https://github.com/TutteInstitute/vectorizers>`_
-package, but has been factored out to ease development. You can find alternate and helpful
-documentation, although likely out of data, at
-`vectorizers documentation <https://vectorizers.readthedocs.io/en/latest/>`_.
+`vectorizers <https://github.com/TutteInstitute/vectorizers>`_ package,
+but has been factored out to ease development. You can find alternate
+and helpful documentation, although likely out of data, at `vectorizers
+documentation <https://vectorizers.readthedocs.io/en/latest/>`_.
 
-
-----------
-Installing
-----------
+************
+ Installing
+************
 
 To install the package from PyPI:
 
 .. code:: bash
 
-    pip install infoweight
+   pip install infoweight
 
 Or to clone and install locally:
 
 .. code:: bash
 
-    git clone https://github.com/ryandewolfe33/infoweight.git &&
-    cd infoweight &&
-    pip install .
+   git clone https://github.com/ryandewolfe33/infoweight.git &&
+   cd infoweight &&
+   pip install .
 
 To install the package from source:
 
 .. code:: bash
 
-    pip install https://github.com/ryandewolfe33/infoweight/archive/master.zip
+   pip install https://github.com/ryandewolfe33/infoweight/archive/master.zip
 
-------------
-Contributing
-------------
+**************
+ Contributing
+**************
 
-Contributions are more than welcome! There are lots of opportunities
-for potential projects, so please get in touch if you would like to
-help out. Everything from code to notebooks to examples and documentation
-are all *equally valuable* so please don't feel you can't contribute.
+Contributions are more than welcome! There are lots of opportunities for
+potential projects, so please get in touch if you would like to help
+out. Everything from code to notebooks to examples and documentation are
+all *equally valuable* so please don't feel you can't contribute.
 
+To contribute please `fork the project
+<https://github.com/ryandewolfe33/infoweight/fork>`_ make your changes
+and submit a pull request. We will do our best to work through any
+issues with you and get your code merged into the main branch.
 
-To contribute please `fork the project <https://github.com/ryandewolfe33/infoweight/fork>`_
-make your changes and submit a pull request. We will do our best to work
-through any issues with you and get your code merged into the main branch.
-
--------
-License
--------
+*********
+ License
+*********
 
 The infoweight package is 3-clause BSD licensed.

@@ -1,5 +1,6 @@
-Infoweight API
-==============
+################
+ Infoweight API
+################
 
 .. currentmodule:: infoweight
 
